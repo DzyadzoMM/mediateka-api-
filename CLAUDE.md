@@ -3,6 +3,7 @@
 ## Docs
 
 - `PRD.md`: product scope, business rules and open questions. Read it before you add or change a feature, a validation rule, or anything about statuses, ratings, completion dates or who can see an item.
+- `ROADMAP.md`: read it when you choose the next task.
 
 ## Checks
 

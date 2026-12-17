@@ -53,7 +53,7 @@ Rules marked _(code)_ describe what the code does now. The product owner has not
 
 ## Not planned now
 
-No new features are planned. The product owner confirmed that the current statuses and list options are enough: the list needs no filter by type, search or choice of sorting.
+No new features are planned except the tasks in `ROADMAP.md`. The product owner confirmed that the current statuses are enough, and that the list needs no search and no choice of sorting other than by rating.
 
 ## Open questions
 
