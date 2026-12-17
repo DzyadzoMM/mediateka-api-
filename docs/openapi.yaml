@@ -174,10 +174,20 @@ paths:
       description: |
         Returns the items of the current user in pages, newest first by default. The `sort` parameter changes the order.
 
-        Provisional: unknown query parameters are ignored without an error. For example, `?type=book` returns items of all types.
+        Provisional: unknown query parameters are ignored without an error. For example, `?order=asc` returns the normal list.
       security:
         - sessionCookie: []
       parameters:
+        - name: type
+          in: query
+          description: |
+            Return only items of this type. A request can have one type.
+
+            The filter works with every `status` and `sort`: an item must match both the type and the status. If no items match, the list is empty.
+
+            An unknown type, another letter case, an empty value or more than one `type` is an error.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           description: Return only items with this status.
@@ -193,7 +203,7 @@ paths:
 
             Items without a rating come after all rated items, in both directions. Items with the same rating, and items without one, are newest first.
 
-            The sort works with every `status` and does not change which items are in the list. Any other value is an error.
+            The sort works with every `type` and `status` and does not change which items are in the list. Any other value is an error.
           schema:
             $ref: "#/components/schemas/MediaSort"
         - name: page
@@ -604,7 +614,7 @@ components:
           example: 20
         totalItems:
           type: integer
-          description: The number of items on all pages, with the status filter applied.
+          description: The number of items on all pages, with the type and status filters applied.
           example: 1
         totalPages:
           type: integer

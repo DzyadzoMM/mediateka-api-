@@ -1,3 +1,3 @@
 - done: API documentation: a description in `docs/openapi.yaml` in the OpenAPI format and a Swagger UI page; when an endpoint changes, the description is updated together with the code
 - done: sort the list by rating
-- in progress: filter the list by type
+- done: filter the list by type
