@@ -14,6 +14,13 @@ Run all three after a change. They only read files.
 - `npm run typecheck`
 - `npm run format:check`
 
+## API description
+
+`docs/openapi.yaml` describes every endpoint. When you change an endpoint, update it in the same change.
+
+- `npm test` compares only methods and paths. Compare fields, limits and response codes yourself.
+- Start a rule with `Provisional:` when `PRD.md` does not confirm it. Remove the mark when `PRD.md` confirms the rule.
+
 ## Reuse these
 
 Extend these before you write a new helper or schema.
