@@ -12,7 +12,7 @@ Each user is one person who keeps their own list. Users do not see each other's 
 
 - Register, log in, log out and get the current user.
 - Add, view, change and delete media items.
-- List items in pages, newest first, with an optional filter by status.
+- List items in pages, newest first, with optional filters by status and by type.
 
 ## Business rules
 
@@ -48,6 +48,11 @@ Rules marked _(code)_ describe what the code does now. The product owner has not
 - Items with the same rating, and items without one, are newest first in both directions.
 - The sort by rating works with every status filter.
 - An unknown sort value is an error.
+- The user can filter the list by one type at a time.
+- The filter by type works with every status filter and with the sort by rating. An item must match both the type and the status.
+- The page totals count only the items that match the filter by type.
+- If no items match the filter by type, the list is empty. This is not an error.
+- An unknown type, a type in another letter case, an empty type, or more than one type in a request is an error.
 
 ### Accounts
 
@@ -65,4 +70,4 @@ No new features are planned except the tasks in `ROADMAP.md`. The product owner 
 
 - Is this only a learning project, a tool for a few people, or a public service? The answer decides how much protection, such as login limits, it needs.
 - Do users need account functions: change the password or email, reset the password, or delete the account? None exist now.
-- Must the list reject unknown query parameters? Now it ignores them, so `?type=book` returns all types.
+- Must the list reject unknown query parameters? Now it ignores them, so `?order=asc` returns the normal list.
