@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { Router } from "express";
 import swaggerUi from "swagger-ui-express";
+import { notFound } from "../middleware/not-found.ts";
 
 const DESCRIPTION_FILE = new URL("../../docs/openapi.yaml", import.meta.url);
 
@@ -12,9 +13,17 @@ docsRouter.get("/openapi.yaml", async (_req, res) => {
   res.type("yaml").send(description);
 });
 
-docsRouter.use(
+// `swaggerUi.serve` also has the stock page of Swagger UI, which shows a demo
+// API from another site.
+docsRouter.get("/index.html", (_req, res) => {
+  res.redirect("/docs/");
+});
+docsRouter.get("/swagger-initializer.js", notFound);
+
+docsRouter.use(swaggerUi.serve);
+
+docsRouter.get(
   "/",
-  swaggerUi.serve,
   swaggerUi.setup(undefined, {
     swaggerUrl: "/docs/openapi.yaml",
     // Null turns off the online validator, which receives the description URL.
