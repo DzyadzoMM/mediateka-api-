@@ -47,7 +47,7 @@ Extend these before you write a new helper or schema.
 ### Schemas
 
 - `src/auth/auth.schema.ts`: `registerSchema`, `loginSchema`.
-- `src/media/media.schema.ts`: `createMediaSchema`, `updateMediaSchema`, `listMediaQuerySchema`, `mediaIdParamsSchema`, and the field schemas `mediaTypeSchema`, `mediaStatusSchema`, `ratingSchema`.
+- `src/media/media.schema.ts`: `createMediaSchema`, `updateMediaSchema`, `listMediaQuerySchema`, `mediaIdParamsSchema`, and the field schemas `mediaTypeSchema`, `mediaStatusSchema`, `mediaSortSchema`, `ratingSchema`.
 - Input types come from the schemas with `z.infer`, in the same files.
 
 ## Pitfalls

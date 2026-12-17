@@ -172,7 +172,7 @@ paths:
       operationId: listMedia
       summary: List items
       description: |
-        Returns the items of the current user in pages, newest first.
+        Returns the items of the current user in pages, newest first by default. The `sort` parameter changes the order.
 
         Provisional: unknown query parameters are ignored without an error. For example, `?type=book` returns items of all types.
       security:
@@ -183,6 +183,19 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: |
+            Sort the list by rating. Without this parameter, the list is newest first.
+
+            - `rating` and `rating_desc`: the highest ratings first.
+            - `rating_asc`: the lowest ratings first.
+
+            Items without a rating come after all rated items, in both directions. Items with the same rating, and items without one, are newest first.
+
+            The sort works with every `status` and does not change which items are in the list. Any other value is an error.
+          schema:
+            $ref: "#/components/schemas/MediaSort"
         - name: page
           in: query
           description: The page number. A page after the last one has no items.
@@ -442,6 +455,9 @@ components:
     MediaStatus:
       type: string
       enum: [planned, in_progress, completed]
+    MediaSort:
+      type: string
+      enum: [rating, rating_desc, rating_asc]
     Title:
       type: string
       minLength: 1
