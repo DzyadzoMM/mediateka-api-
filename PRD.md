@@ -42,6 +42,12 @@ Rules marked _(code)_ describe what the code does now. The product owner has not
 ### List
 
 - A page has 20 items by default and 100 at most. _(code)_
+- The list is newest first by default.
+- The user can sort the list by rating, highest first or lowest first. Highest first is the default direction.
+- In a list sorted by rating, items without a rating stay in the list, after all rated items, in both directions.
+- Items with the same rating, and items without one, are newest first in both directions.
+- The sort by rating works with every status filter.
+- An unknown sort value is an error.
 
 ### Accounts
 
