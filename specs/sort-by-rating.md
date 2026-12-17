@@ -8,6 +8,15 @@
 
 A user can see their best-rated or worst-rated items first.
 
+## Parameter
+
+`GET /media` has one optional parameter, `sort`:
+
+- `rating` or `rating_desc`: highest first.
+- `rating_asc`: lowest first.
+
+There is no separate parameter for the direction. Without `sort`, the user gets the normal list, even when the request has an unknown parameter such as `order=asc`.
+
 ## Done when
 
 - The user can ask for the list sorted by rating, highest first or lowest first.
@@ -36,5 +45,4 @@ A user can see their best-rated or worst-rated items first.
 
 ## Open questions
 
-- What are the names of the sort parameter or parameters and of their values? Users of the API see them.
-- What happens when the user gives a direction but does not ask for the sort by rating: an error, the normal list, or a sort by rating? This applies only if the direction is a separate parameter.
+None.
