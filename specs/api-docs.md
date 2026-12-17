@@ -49,6 +49,8 @@ A person with no access to the repository can read how every endpoint works and 
 - **No session:** the page still opens, and a `/media` request from it returns 401.
 - **Unknown list parameters:** the description says that the list ignores them, so `?type=book` returns all types. This is provisional.
 - **The documentation addresses:** `/docs` and `/docs/openapi.yaml` are absent from the description, and the test skips them.
+- **The stock page of Swagger UI:** the package has its own `index.html`, which shows a demo API from another site. `/docs/index.html` redirects to `/docs/`, and `/docs/swagger-initializer.js` returns 404.
+- **An unknown address under `/docs`, or another method on a documentation address:** the same JSON 404 as for any unknown address, not the page.
 - **A bug found while writing the description:** report it to the product owner and describe the current behavior.
 
 ## Out of scope

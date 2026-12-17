@@ -85,4 +85,41 @@ describe("GET /docs", () => {
     expect(res.status).toBe(200);
     expect(res.text).toMatch(/^openapi: 3\.1\./);
   });
+
+  it("redirects the address without a slash to the page", async () => {
+    const res = await request(app).get("/docs");
+
+    expect(res.status).toBe(301);
+    expect(res.headers.location).toBe("/docs/");
+  });
+
+  it("serves the files of the page", async () => {
+    for (const file of ["swagger-ui.css", "swagger-ui-bundle.js"]) {
+      const res = await request(app).get(`/docs/${file}`);
+
+      expect(res.status).toBe(200);
+    }
+    const init = await request(app).get("/docs/swagger-ui-init.js");
+    expect(init.text).toContain("/docs/openapi.yaml");
+  });
+
+  it("redirects the stock Swagger UI page to the page of this API", async () => {
+    const res = await request(app).get("/docs/index.html");
+
+    expect(res.status).toBe(302);
+    expect(res.headers.location).toBe("/docs/");
+  });
+
+  it.each([
+    ["GET", "/docs/swagger-initializer.js"],
+    ["GET", "/docs/openapi.yml"],
+    ["POST", "/docs/openapi.yaml"],
+    ["POST", "/docs/"],
+  ] as const)("returns the JSON 404 for %s %s", async (method, path) => {
+    const agent = request(app);
+    const res = await (method === "GET" ? agent.get(path) : agent.post(path));
+
+    expect(res.status).toBe(404);
+    expect(res.type).toBe("application/json");
+  });
 });
